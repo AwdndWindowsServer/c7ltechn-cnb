@@ -72,7 +72,6 @@ $:
             attachments:
               - aosp/out/target/product/*/*.zip
               - aosp/out/target/product/*/boot.img
-              - aosp/out/target/product/*/system.img
               - aosp/build.log
               - aosp/SHA256SUMS
               - aosp/out/host/linux-x86/sdk/*/sdk-*.zip
@@ -85,7 +84,6 @@ $:
             attachments:
               - aosp/out/target/product/*/*.zip
               - aosp/out/target/product/*/boot.img
-              - aosp/out/target/product/*/system.img
               - aosp/build.log
               - aosp/SHA256SUMS
               - aosp/out/host/linux-x86/sdk/*/sdk-*.zip

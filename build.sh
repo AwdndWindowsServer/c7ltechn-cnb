@@ -14,6 +14,11 @@ echo "=== C7 LOS16 CNB build $(date -u +%FT%TZ) variant=${AOSP_VARIANT:-c7ltechn
 df -h / /workspace || true
 free -m || true
 
+# best-effort: a few 32-bit dev packages the Pie build likes
+apt-get update -qq >/dev/null 2>&1 || true
+apt-get install -y -qq lib32z1-dev lib32ncurses-dev fontconfig >/dev/null 2>&1 || true
+ls /usr/lib32/libz* >/dev/null 2>&1 && echo "lib32 z ok" || echo "lib32 z missing (continuing)"
+
 # ---------------------------------------------------------------------------
 # 1) python2.7 (the Pie build system still needs python2; image is 24.04)
 #    jammy debs are bundled under prebuilt/py27 and extracted with dpkg-deb -x
@@ -79,7 +84,13 @@ print('patched vendor/lineage/build/soong/Android.bp (khdr)')
 PYEOF
 
 # ---------------------------------------------------------------------------
-# 3) AOSP / vendor blob fixes (same as GitHub workflow)
+# 3) sanity: repo sync must have placed the device + vendor trees
+# ---------------------------------------------------------------------------
+ls device/samsung/c7ltechn/BoardConfig.mk vendor/samsung/c7ltechn/c7ltechn-vendor.mk \
+  || { echo "device/vendor tree missing after repo sync"; exit 1; }
+
+# ---------------------------------------------------------------------------
+# 3b) AOSP / vendor blob fixes (same as GitHub workflow)
 # ---------------------------------------------------------------------------
 f=vendor/samsung/c7ltechn/proprietary/vendor/lib/libchromaflash.so
 d=vendor/samsung/c7ltechn/proprietary/lib/libchromaflash.so
