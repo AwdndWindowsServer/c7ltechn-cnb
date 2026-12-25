@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- C7 (SM-C7000, c7ltechn) LineageOS 16.0 -->
+  <remote name="gh" fetch="https://github.com/" />
+
+  <project path="device/samsung/c7ltechn"
+           name="AwdndWindowsServer/c7ltechn-los16"
+           remote="gh"
+           revision="main" />
+
+  <project path="vendor/samsung/c7ltechn"
+           name="tunasahinn/vendor_samsung_c7ltechn"
+           remote="gh"
+           revision="c7ltezc-user-8.0.0-R16NW-C7000ZCS3CRJ1-release-keys-Thu-Oct-11-09-40-33-KST-2018" />
+</manifest>

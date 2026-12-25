@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="device-remote" fetch="https://cnb.cool/source-lineage" />
+
+  <project path="device/xiaomi/sagit" name="LineageOS/android_device_xiaomi_sagit" remote="device-remote" />
+  <project path="device/xiaomi/msm8998-common" name="LineageOS/android_device_xiaomi_msm8998-common" remote="device-remote" />
+  <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="device-remote" />
+  <project path="kernel/xiaomi/msm8998" name="LineageOS/android_kernel_xiaomi_msm8998" remote="device-remote" />
+
+  <project path="vendor/xiaomi/msm8998-common" name="LineageOS/proprietary_vendor_xiaomi_msm8998-common" remote="device-remote" />
+  <project path="vendor/xiaomi/sagit" name="LineageOS/proprietary_vendor_xiaomi_sagit" remote="device-remote" />
+</manifest>

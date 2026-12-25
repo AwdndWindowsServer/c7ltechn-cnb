@@ -1,0 +1,191 @@
+.AOSP_BRANCH: &AOSP_BRANCH
+  AOSP_BRANCH:
+    name: AOSP分支
+    description: 编译分支
+    required: true
+    type: input
+    default: "lineage-16.0"
+
+.AOSP_BRANCH_PRESET: &AOSP_BRANCH_PRESET
+  AOSP_BRANCH:
+    name: AOSP分支
+    description: 编译分支
+    required: true
+    type: select
+    default: "lineage-16.0"
+    options:
+        - name: lineage-15.0
+          value: lineage-15.0
+        - name: lineage-15.1
+          value: lineage-15.1
+        - name: lineage-16.0
+          value: lineage-16.0
+        - name: lineage-17.0
+          value: lineage-17.0
+        - name: lineage-17.1
+          value: lineage-17.1
+        - name: lineage-18.0
+          value: lineage-18.0
+        - name: lineage-18.1
+          value: lineage-18.1
+        - name: lineage-19.0
+          value: lineage-19.0
+        - name: lineage-19.1
+          value: lineage-19.1
+        - name: lineage-20.0
+          value: lineage-20.0
+        - name: lineage-21.0
+          value: lineage-21.0
+        - name: lineage-22.0
+          value: lineage-22.0
+        - name: lineage-22.1
+          value: lineage-22.1
+        - name: lineage-22.2
+          value: lineage-22.2
+        - name: lineage-23.0
+          value: lineage-23.0
+        - name: lineage-23.1
+          value: lineage-23.1
+        - name: lineage-23.2
+          value: lineage-23.2
+
+.AOSP_VARIANT: &AOSP_VARIANT
+  AOSP_VARIANT:
+    name: 编译变体
+    description: "需根据Android版本选择对应变体"
+    required: true
+    type: input
+    default: "c7ltechn"
+
+.AOSP_VARIANT_PRESET: &AOSP_VARIANT_PRESET
+  AOSP_VARIANT:
+    name: 编译变体
+    description: "需根据Android版本选择对应变体"
+    required: true
+    type: select
+    default: "c7ltechn"
+    options:
+      - name: c7ltechn(Samsung Galaxy C7 SM-C7000)
+        value: "c7ltechn"
+      - name: Mi8917(Redmi 5A)
+        value: "Mi8917"
+      - name: sagit(xiaomi 6)
+        value: "sagit"
+      - name: sdk_car_x86_64-bp2a(Android-16)
+        value: "sdk_car_x86_64-bp2a-userdebug"
+      - name: sdk_tablet_x86_64(Android-14~15)
+        value: "sdk_tablet_x86_64-trunk_staging-userdebug"
+      - name: sdk_phone_x86_64(Android-14~15)
+        value: "sdk_phone_x86_64-trunk_staging-userdebug"
+      - name: sdk_car_x86_64(Android-14~15)
+        value: "sdk_car_x86_64-trunk_staging-userdebug"
+      - name: sdk_car_x86_64(Android-12~13)
+        value: "sdk_car_x86_64-userdebug"
+      - name: car_x86_64(Android-11)
+        value: "car_x86_64-userdebug"
+
+.CPU_CORES: &CPU_CORES
+  CPU_CORES:
+    name: CPU核数
+    description: 选择CPU核数
+    required: true
+    type: select
+    default: "32"
+    options:
+      - name: 16核
+        value: "16"
+      - name: 32核
+        value: "32"
+      - name: 64核
+        value: "64"
+
+.CPU_CORES_SYNC: &CPU_CORES_SYNC
+  CPU_CORES_SYNC:
+    name: sync同步并发线程数
+    description: 设置同步核数，个数越高越容易触发429限流，建议4线程
+    required: true
+    type: radio
+    default: "4"
+    options:
+      - name: "4"
+        value: "4"
+      - name: "8"
+        value: "8"
+      - name: "16"
+        value: "16"
+      - name: "32"
+        value: "32"
+      - name: "64"
+        value: "64"
+
+.UPLOAD_TYPE: &UPLOAD_TYPE
+  UPLOAD_TYPE:
+    name: 上传类型
+    description: 选择上传到commit附件或release
+    required: true
+    type: radio
+    default: "release"
+    options:
+      - name: 上传到Release
+        value: "release"
+      - name: 上传到Commit附件
+        value: "commit"
+
+.AOSP_NOT_CHECKOUT: &AOSP_NOT_CHECKOUT
+  AOSP_NOT_CHECKOUT:
+    name: 是否检出代码
+    description: 是否检出代码
+    required: true
+    type: radio
+    default: "false"
+    options:
+      - name: 检出
+        value: "false"
+      - name: 不检出
+        value: "true"
+
+branch:
+  - buttons:
+      - name: 打包android镜像
+        description: 打包并上传到release
+        event: web_trigger_build_release
+        inputs:
+          <<: [*CPU_CORES, *CPU_CORES_SYNC, *AOSP_BRANCH, *AOSP_VARIANT, *UPLOAD_TYPE]
+  
+      - name: 打包android镜像(预设)
+        description: 打包并上传到release
+        event: web_trigger_build_release
+        inputs:
+          <<: [*CPU_CORES, *CPU_CORES_SYNC, *AOSP_BRANCH_PRESET, *AOSP_VARIANT_PRESET, *UPLOAD_TYPE]
+
+      - name: 启动云开发
+        description: 启动vscode环境
+        event: web_trigger_launch_vscode
+        openWorkspace: true
+        inputs:
+          <<: [*CPU_CORES, *CPU_CORES_SYNC, *AOSP_BRANCH, *AOSP_VARIANT, *AOSP_NOT_CHECKOUT]
+
+      - name: 启动云开发(预设)
+        description: 启动vscode环境
+        event: web_trigger_launch_vscode
+        openWorkspace: true
+        inputs:
+          <<: [*CPU_CORES, *CPU_CORES_SYNC, *AOSP_BRANCH_PRESET, *AOSP_VARIANT_PRESET, *AOSP_NOT_CHECKOUT]
+
+      - name: 启动云开发VNC
+        description: 启动开发环境VNC
+        event: web_trigger_launch_vnc
+        openWorkspace: true
+        inputs:
+          <<: [*CPU_CORES, *CPU_CORES_SYNC, *AOSP_BRANCH, *AOSP_VARIANT, *AOSP_NOT_CHECKOUT]
+
+      - name: 启动云开发VNC(预设)
+        description: 启动开发环境VNC
+        event: web_trigger_launch_vnc
+        openWorkspace: true
+        inputs:
+          <<: [*CPU_CORES, *CPU_CORES_SYNC, *AOSP_BRANCH_PRESET, *AOSP_VARIANT_PRESET, *AOSP_NOT_CHECKOUT]
+
+      - name: 编译docker镜像
+        description: 编译docker镜像文件并push
+        event: web_trigger_build_images

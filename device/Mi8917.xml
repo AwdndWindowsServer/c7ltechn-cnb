@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- 自定义的设备可参考这样的格式配置 -->
+  <remote name="device-remote" fetch="https://cnb.cool/source-lineage" />
+
+  <project path="device/xiaomi/Mi8917" name="LineageOS/android_device_xiaomi_Mi8917" remote="device-remote" />
+  <project path="device/xiaomi/Mi8937" name="LineageOS/android_device_xiaomi_Mi8937" remote="device-remote" />
+  <project path="device/xiaomi/mithorium-common" name="LineageOS/android_device_xiaomi_mithorium-common" remote="device-remote" />
+  <project path="kernel/xiaomi/msm8937" name="LineageOS/android_kernel_xiaomi_msm8937" remote="device-remote" />
+
+  <project path="vendor/xiaomi/Mi8917" name="LineageOS/proprietary_vendor_xiaomi_Mi8917" remote="device-remote" />
+  <project path="vendor/xiaomi/mithorium-common" name="LineageOS/proprietary_vendor_xiaomi_mithorium-common" remote="device-remote" />
+</manifest>
