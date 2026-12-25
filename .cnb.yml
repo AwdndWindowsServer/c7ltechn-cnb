@@ -88,6 +88,60 @@ $:
               - aosp/SHA256SUMS
               - aosp/out/host/linux-x86/sdk/*/sdk-*.zip
 
+  api_trigger_build_release:
+    - <<: *pipline
+      name: 编译打包流程
+      services:
+        - docker
+      stages:
+        - *jobs
+        - name: 执行编译 $AOSP_VARIANT
+          timeout: 10h
+          script:
+            - ./build.sh
+        - name: 生成标签名称
+          script: echo ${AOSP_BRANCH}-v`date +%Y%m%d_%H%M%S`
+          exports:
+            info: TAG_NAME
+        - name: 创建新标签
+          if: |
+            [ "$UPLOAD_TYPE" = "release" ]
+          type: git:release
+          options:
+            overlying: true
+            tag: ${TAG_NAME}
+            description: |
+              设备核数: ${CPU_CORES}
+              编译用户: ${CNB_BUILD_USER}
+              编译分支: ${AOSP_BRANCH}
+              编译变体: ${AOSP_VARIANT}
+              构建日志: ${CNB_BUILD_WEB_URL}
+
+        - name: 上传附件到Release
+          if: |
+            [ "$UPLOAD_TYPE" = "release" ]
+          image: cnbcool/attachments:latest
+          settings:
+            tag: ${TAG_NAME}
+            attachments:
+              - aosp/out/target/product/*/*.zip
+              - aosp/out/target/product/*/boot.img
+              - aosp/build.log
+              - aosp/SHA256SUMS
+              - aosp/out/host/linux-x86/sdk/*/sdk-*.zip
+
+        - name: 上传附件到Commit
+          if: |
+            [ "$UPLOAD_TYPE" = "commit" ]
+          image: cnbcool/attachments:latest
+          settings:
+            attachments:
+              - aosp/out/target/product/*/*.zip
+              - aosp/out/target/product/*/boot.img
+              - aosp/build.log
+              - aosp/SHA256SUMS
+              - aosp/out/host/linux-x86/sdk/*/sdk-*.zip
+
   web_trigger_launch_vscode:
     - <<: *pipline
       name: 启动VSCode $CPU_CORES
